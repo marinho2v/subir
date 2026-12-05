@@ -19,6 +19,8 @@ As duas pastas Rails foram preservadas porque representam fontes encontradas na 
 
 O frontend compilado é mantido apenas como referência do release publicado. O desenvolvimento do painel Master deve partir de `frontend/master-ui-source/src` e gerar um novo build somente no processo de publicação.
 
+O funcionamento do frontend compartilhado entre todas as lojas está explicado em [`docs/FRONTEND-MULTIEMPRESA.md`](docs/FRONTEND-MULTIEMPRESA.md).
+
 ## Componentes em produção
 
 ### Backend Rails
