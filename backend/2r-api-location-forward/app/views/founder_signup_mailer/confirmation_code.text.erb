@@ -1,0 +1,13 @@
+<%= @template[:confirmation_title] %>
+
+Olá, <%= @attempt.responsible_name %>.
+
+<%= @template[:confirmation_intro] %>
+
+Código: <%= @code %>
+
+Este código expira em <%= @expires_in_minutes %> minutos.
+
+Se você não solicitou este cadastro, ignore este e-mail.
+
+<%= @template[:footer_text] %>

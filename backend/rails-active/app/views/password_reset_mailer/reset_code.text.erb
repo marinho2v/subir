@@ -1,0 +1,13 @@
+<%= @template[:password_reset_title] %>
+
+Olá, <%= @request.user.name %>.
+
+<%= @template[:password_reset_intro] %> <%= @request.company.name %>.
+
+Código: <%= @code %>
+
+Este código expira em 15 minutos.
+
+Se você não solicitou a troca de senha, ignore este e-mail.
+
+<%= @template[:footer_text] %>

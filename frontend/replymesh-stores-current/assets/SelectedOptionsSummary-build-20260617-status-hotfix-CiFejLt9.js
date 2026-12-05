@@ -1,0 +1,1 @@
+import{j as s}from"./ui-build-20260617-status-hotfix-DWzSzNm5.js";import{z as o}from"./index-build-20260617-status-hotfix-Cmk8j6gh.js";const p=({selectedOptions:r,className:m=""})=>{const t=o(r);return t.length===0?null:s.jsx("div",{className:`mt-1 space-y-0.5 text-sm text-gray-400 ${m}`,children:t.map((e,n)=>s.jsx("p",{children:e},`${e}-${n}`))})};export{p as S};

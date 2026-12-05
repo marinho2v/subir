@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardapio Online</title>
+    <meta name="description" content="Faca seu pedido online com facilidade." />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="app-build" content="20261113-pdv-final-1" />
+    <link rel="icon" type="image/svg+xml" href="/replymesh-favicon.svg" />
+    <link rel="apple-touch-icon" href="/replymesh-favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <script type="module" crossorigin src="/assets/index-build-20260617-status-hotfix-Cmk8j6gh.js?v=20261113-pdv-final-1"></script>
+    <link rel="modulepreload" crossorigin href="/assets/ui-build-20260617-status-hotfix-DWzSzNm5.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-build-20260617-status-hotfix-pp2Z_rOE.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-build-20260617-status-hotfix-C7nrA08h.css">
+    <link rel="stylesheet" href="/assets/pdv-responsive-fix.css?v=20261113-pdv-final-1">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

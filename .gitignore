@@ -1,0 +1,23 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+**/config/master.key
+**/config/credentials/*.key
+**/config/credentials.yml.enc
+
+# Runtime e dependências
+node_modules/
+vendor/bundle/
+tmp/
+log/
+storage/
+coverage/
+.bundle/
+
+# Backups e artefatos locais
+*.bak
+*.backup
+*.log
+deploy/secrets/
+**/.kamal/secrets
