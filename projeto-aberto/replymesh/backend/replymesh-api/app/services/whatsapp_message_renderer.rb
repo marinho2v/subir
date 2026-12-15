@@ -25,9 +25,12 @@ class WhatsappMessageRenderer
   end
 
   def render
-    @template.gsub(/\{\{?\s*([a-zA-Z0-9_]+)\s*\}?\}/) do |match|
+    message = @template.gsub(/\{\{?\s*([a-zA-Z0-9_]+)\s*\}?\}/) do |match|
       context.fetch(Regexp.last_match(1), match).to_s
     end.strip
+    return message unless @order.status == "completed" && @order.company.store_setting&.reviews_enabled == true
+
+    "#{message}\n\n⭐ Avalie seu pedido\nSua opinião é muito importante para nós:\n#{review_link}"
   end
 
   private
@@ -73,6 +76,11 @@ class WhatsappMessageRenderer
       [@order.city, @order.state].compact_blank.join(" - "),
       @order.zip_code
     ].compact_blank.join(", ")
+  end
+
+  def review_link
+    domain = @order.company.primary_domain.presence || @order.company.subdomain.presence || "#{@order.company.slug}.replymesh.cloud"
+    "https://#{domain}/avaliacoes?pedido=#{CGI.escape(@order.public_token.to_s)}"
   end
 
   def money(cents)
