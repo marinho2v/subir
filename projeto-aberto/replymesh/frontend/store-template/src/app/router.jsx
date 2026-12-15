@@ -24,6 +24,7 @@ const Success = lazy(() => import('../pages/public/Success'))
 const TableQrMenu = lazy(() => import('../pages/public/TableQrMenu'))
 const MyAccount = lazy(() => import('../pages/public/MyAccount'))
 const Promotions = lazy(() => import('../pages/public/Promotions'))
+const Reviews = lazy(() => import('../pages/public/Reviews'))
 
 // Auth Pages
 const Login = lazy(() => import('../pages/auth/Login'))
@@ -48,6 +49,7 @@ const Reports = lazy(() => import('../pages/admin/Reports'))
 const CashRegister = lazy(() => import('../pages/admin/CashRegister'))
 const Tables = lazy(() => import('../pages/admin/Tables'))
 const Settings = lazy(() => import('../pages/admin/Settings'))
+const ReviewsAdmin = lazy(() => import('../pages/admin/Reviews'))
 const Whatsapp = lazy(() => import('../pages/admin/Whatsapp'))
 const WhatsappQrCode = lazy(() => import('../pages/admin/WhatsappQrCode'))
 const WhatsappTemplates = lazy(() => import('../pages/admin/WhatsappTemplates'))
@@ -203,6 +205,7 @@ const publicChildren = [
   { path: 'checkout', element: page(Checkout) },
   { path: 'minha-conta', element: page(MyAccount) },
   { path: 'promocoes', element: page(Promotions) },
+  { path: 'avaliacoes', element: page(Reviews) },
   { path: 'roleta', element: page(Promotions) },
   { path: 'success/:orderId', element: page(Success) },
   { path: 'pedido/:orderId', element: page(Success) },
@@ -212,6 +215,7 @@ const publicChildren = [
 const adminChildren = [
   { index: true, element: <AdminIndexRedirect /> },
   { path: 'dashboard', element: protectedPage(Dashboard, ['admin', 'cashier']) },
+  { path: 'reviews', element: protectedPage(ReviewsAdmin, ['admin']) },
   { path: 'orders', element: page(Orders) },
   { path: 'orders/:orderId', element: page(OrderDetails) },
   { path: 'products', element: protectedPage(Products, ['admin']) },

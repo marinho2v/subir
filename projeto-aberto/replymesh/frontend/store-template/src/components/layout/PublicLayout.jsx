@@ -124,6 +124,7 @@ export const PublicLayout = () => {
               <Link to={`${base}/promocoes`} className="text-gray-300 hover:text-white transition-colors">
                 Promoções
               </Link>
+              {store?.reviews_enabled && <Link to={`${base}/avaliacoes`} className="text-gray-300 hover:text-white transition-colors">Avaliações</Link>}
             </nav>
 
             <div className="flex items-center space-x-4">
@@ -180,6 +181,7 @@ export const PublicLayout = () => {
               >
                 Promoções
               </Link>
+              {store?.reviews_enabled && <Link to={`${base}/avaliacoes`} className="block px-3 py-2 text-gray-300 hover:text-white hover:bg-dark-800 rounded-lg" onClick={() => setMobileMenuOpen(false)}>Avaliações</Link>}
             </nav>
           </div>
         )}

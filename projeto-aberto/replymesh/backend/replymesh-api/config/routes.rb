@@ -168,6 +168,8 @@ Rails.application.routes.draw do
         # PDV / Balcao
         post "pos/sale", to: "pos#sale"
 
+        resources :reviews, only: %i[index update], controller: "reviews"
+
         # Pedidos (ações de status e entrega como member actions)
         resources :orders, only: %i[index show create] do
           collection do
@@ -351,7 +353,9 @@ Rails.application.routes.draw do
           post   "games/slot/play",             to: "games#slot_play"
           delete "customers/addresses/:id",   to: "customer_addresses#destroy"
           get    "orders/:id",                to: "orders#show"
+          get    "reviews",                   to: "reviews#index"
           post   "orders",                    to: "orders#create"
+          post   "orders/:id/review",         to: "reviews#create"
           post   "orders/:id/cancel_payment", to: "orders#cancel_payment"
           get    "payments/:order_id/status", to: "payments#status"
           get    "tables/qr/:qr_token",        to: "table_qr#show"

@@ -89,6 +89,7 @@ const PremiumHeader = ({ store, cartCount = 0, basePath = '' }) => {
     { label: 'Cardápio', to: `${basePath}/menu` },
     { label: 'Minha conta', to: `${basePath}/minha-conta` },
     { label: 'Promoções', to: `${basePath}/promocoes` },
+    ...(store?.reviews_enabled ? [{ label: 'Avaliações', to: `${basePath}/avaliacoes` }] : []),
   ]
 
   const isActive = (to) => {

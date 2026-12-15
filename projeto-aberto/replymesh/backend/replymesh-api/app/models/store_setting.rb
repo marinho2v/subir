@@ -101,6 +101,7 @@ class StoreSetting < ApplicationRecord
     self.mercadopago_access_token   = attrs["mercadopago_access_token"] if attrs.key?("mercadopago_access_token") && respond_to?(:mercadopago_access_token=)
     self.mercadopago_webhook_secret = attrs["mercadopago_webhook_secret"] if attrs.key?("mercadopago_webhook_secret") && respond_to?(:mercadopago_webhook_secret=)
     self.mercadopago_enabled        = ActiveModel::Type::Boolean.new.cast(attrs["mercadopago_enabled"]) if attrs.key?("mercadopago_enabled") && respond_to?(:mercadopago_enabled=)
+    self.reviews_enabled            = ActiveModel::Type::Boolean.new.cast(attrs["reviews_enabled"]) if attrs.key?("reviews_enabled") && respond_to?(:reviews_enabled=)
 
     save!
   end
@@ -139,6 +140,7 @@ class StoreSetting < ApplicationRecord
       free_delivery_above: cents_to_money(free_delivery_above_cents.presence || min_order_value_cents),
       minimum_order_amount: cents_to_money(min_order_value_cents),
       store_status: store_status,
+      reviews_enabled: respond_to?(:reviews_enabled) ? reviews_enabled : false,
       closed_message: respond_to?(:closed_message) ? closed_message : nil,
       allow_pickup: respond_to?(:allow_pickup) ? allow_pickup : pickup_enabled,
       block_outside_delivery_area: respond_to?(:block_outside_delivery_area) ? block_outside_delivery_area : true,

@@ -41,6 +41,7 @@ class Company < ApplicationRecord
   has_many :game_spins,                dependent: :destroy
   has_many :game_slot_results,         dependent: :destroy
   has_many :orders,                    dependent: :destroy
+  has_many :customer_reviews,          dependent: :destroy
   has_many :order_items,               dependent: :destroy
   has_many :order_status_logs,         dependent: :destroy
   has_many :order_attempts,            dependent: :destroy

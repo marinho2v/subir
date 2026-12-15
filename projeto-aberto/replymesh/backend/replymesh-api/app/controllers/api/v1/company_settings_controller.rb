@@ -115,6 +115,7 @@ module Api
           :mercadopago_access_token,
           :mercadopago_webhook_secret,
           :mercadopago_enabled,
+          :reviews_enabled,
           opening_hours: {},
           accepted_payment_methods: []
         )

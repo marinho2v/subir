@@ -195,6 +195,20 @@ export const getPublicOrder = async (orderId, slug = COMPANY_SLUG) => {
   return payload.order
 }
 
+export const getPublicReviews = async (slug = COMPANY_SLUG) => {
+  const payload = await request(publicPath(slug, '/reviews'), { token: null })
+  return { reviews: payload.reviews || [], summary: payload.summary || {} }
+}
+
+export const createPublicReview = async (orderId, review, slug = COMPANY_SLUG) => {
+  const payload = await request(publicPath(slug, `/orders/${encodeURIComponent(orderId)}/review`), {
+    method: 'POST',
+    token: null,
+    body: { review },
+  })
+  return payload.review
+}
+
 export const requestPasswordResetCode = async ({ email, companySlug = COMPANY_SLUG }) => {
   const payload = await request('/public/password_resets', {
     method: 'POST',

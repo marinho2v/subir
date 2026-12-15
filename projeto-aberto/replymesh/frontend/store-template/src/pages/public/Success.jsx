@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { CheckCircle, MessageCircle, ShoppingBag } from 'lucide-react'
+import { CheckCircle, MessageCircle, ShoppingBag, Star } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import SelectedOptionsSummary from '../../components/shared/SelectedOptionsSummary'
 import MercadoPagoPixPanel from '../../components/shared/MercadoPagoPixPanel'
@@ -188,6 +188,19 @@ const Success = () => {
               Enviar mensagem no WhatsApp
             </a>
           </div>
+
+          {store?.reviews_enabled && (
+            <div className="mb-6 rounded-lg border border-yellow-700 bg-yellow-900/20 p-5 text-center">
+              <div className="mb-2 flex items-center justify-center gap-2 text-yellow-300">
+                <Star size={20} fill="currentColor" />
+                <span className="font-bold">Como foi sua experiência?</span>
+              </div>
+              <p className="mb-4 text-sm text-gray-300">Avalie este pedido e ajude a loja a melhorar.</p>
+              <Button type="button" onClick={() => navigate(`${basePath}/avaliacoes?pedido=${encodeURIComponent(orderId)}`)}>
+                Avaliar pedido
+              </Button>
+            </div>
+          )}
 
           {showMercadoPagoPix && (
             <div className="mb-5 rounded-lg border border-yellow-700 bg-yellow-900/20 p-4">

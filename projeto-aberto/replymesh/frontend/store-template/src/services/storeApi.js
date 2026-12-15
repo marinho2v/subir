@@ -17,6 +17,17 @@ const withCompanyHeader = (companyId) => (
 
 const h = () => withCompanyHeader(currentCompanyId())
 
+export const getStoreReviews = (params = {}) => {
+  const query = new URLSearchParams(params).toString()
+  return request(`/store/reviews${query ? `?${query}` : ''}`, { headers: h() })
+}
+
+export const updateStoreReview = (id, review) => request(`/store/reviews/${encodeURIComponent(id)}`, {
+  method: 'PATCH',
+  headers: h(),
+  body: { review },
+})
+
 const toCents = (val) => (val == null || val === '' ? null : Math.round(Number(val) * 100))
 const toBrl   = (cents) => (cents == null ? null : cents / 100)
 
