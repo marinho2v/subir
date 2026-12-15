@@ -33,6 +33,7 @@ import {
   Lock,
   MonitorPlay,
   ExternalLink,
+  Star,
   Gamepad2,
 } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
@@ -227,6 +228,7 @@ export const AdminLayout = () => {
     {
       title: 'Comunicacao',
       items: [
+        { path: '/admin/reviews', icon: Star, label: 'Avaliações', roles: ['admin'] },
         { path: '/admin/whatsapp', icon: MessageSquare, label: 'WhatsApp', roles: ['admin'], exact: true, featureAny: ['whatsapp_manual', 'whatsapp_basic'] },
         { path: '/admin/whatsapp/templates', icon: MessageSquare, label: 'Templates WhatsApp', roles: ['admin'], feature: 'whatsapp_templates' },
         { path: '/admin/marketing-whatsapp', icon: Megaphone, label: 'Marketing WhatsApp', roles: ['admin'], feature: 'marketing_whatsapp' },
