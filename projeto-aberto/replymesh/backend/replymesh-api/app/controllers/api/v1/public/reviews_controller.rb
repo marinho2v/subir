@@ -15,8 +15,8 @@ module Api
           return render_error("Pedido cancelado nao pode ser avaliado", status: :unprocessable_entity) if order.cancelled?
           return render_error("O pedido ainda nao pode ser avaliado", status: :unprocessable_entity) unless order.completed? || order.delivery_status == "delivered"
           return render_error("Este pedido ja foi avaliado", status: :unprocessable_entity) if order.customer_review.present?
-          phone = params.dig(:review, :phone).to_s.gsub(/\D/, "")
-          expected_phone = order.customer_phone.to_s.gsub(/\D/, "")
+          phone = normalize_phone(params.dig(:review, :phone))
+          expected_phone = normalize_phone(order.customer_phone)
           return render_error("Telefone nao confere com o pedido", status: :forbidden) if phone.present? && expected_phone.present? && phone != expected_phone
           review = order.build_customer_review(company: current_company, rating: params.dig(:review, :rating), comment: params.dig(:review, :comment), status: "approved")
           review.save!
@@ -33,6 +33,12 @@ module Api
         end
         def serialize_review(review)
           { id: review.id, rating: review.rating, comment: review.comment, customer_name: review.customer_name, created_at: review.created_at }
+        end
+
+        def normalize_phone(value)
+          digits = value.to_s.gsub(/\D/, "")
+          digits = digits.sub(/\A55/, "") if digits.start_with?("55")
+          digits
         end
       end
     end
