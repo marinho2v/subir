@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Star } from 'lucide-react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Button } from '../../components/ui/Button'
 import { useCompanyBasePath, useCompanySlug } from '../../contexts/CompanySlugContext'
 import { createPublicReview, getPublicReviews, getPublicOrder } from '../../services/publicApi'
@@ -8,6 +8,7 @@ import { createPublicReview, getPublicReviews, getPublicOrder } from '../../serv
 const Reviews = () => {
   const slug = useCompanySlug()
   const basePath = useCompanyBasePath()
+  const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const orderId = searchParams.get('pedido') || ''
   const [rating, setRating] = useState(0)
@@ -30,7 +31,8 @@ const Reviews = () => {
       setSaving(true)
       await createPublicReview(orderId, { rating, comment }, slug)
       setOrder((current) => ({ ...current, reviewed: true }))
-      setMessage('Obrigado! Sua avaliação foi registrada e será analisada pela loja.')
+      setMessage('Obrigado! Sua avaliação foi registrada. Você será levado para a página inicial.')
+      window.setTimeout(() => navigate(`${basePath}/`, { replace: true }), 1800)
     } catch (error) { setMessage(error.message || 'Não foi possível registrar a avaliação.') } finally { setSaving(false) }
   }
 
@@ -60,7 +62,8 @@ const Reviews = () => {
                 </div>
               </div>
               <textarea value={comment} onChange={(event) => setComment(event.target.value)} maxLength={1000} placeholder="Conte como foi (opcional)" className="min-h-28 w-full rounded-lg border border-dark-600 bg-dark-900 p-3 text-white" />
-              <Button type="submit" disabled={saving}>{saving ? 'Enviando...' : 'Enviar avaliação'}</Button>
+              <Button type="submit" disabled={saving || !rating}>{saving ? 'Enviando...' : 'Enviar avaliação'}</Button>
+              {!rating && <p className="text-xs text-gray-500">Escolha de 1 a 5 estrelas para enviar sua avaliação.</p>}
               {message && <p className="text-sm text-yellow-300">{message}</p>}
             </form>
           )}
