@@ -161,6 +161,7 @@ module Api
             theme_primary_color:     s.respond_to?(:theme_primary_color) ? (s.theme_primary_color.presence || s.primary_color) : s.primary_color,
             pix_provider:            s.respond_to?(:pix_provider) ? (s.pix_provider.presence || 'manual') : 'manual',
             mercadopago_enabled:     s.respond_to?(:mercadopago_enabled) ? s.mercadopago_enabled : false,
+            reviews_enabled:         s.respond_to?(:reviews_enabled) ? s.reviews_enabled : false,
             mercadopago_public_key:  s.respond_to?(:mercadopago_public_key) ? s.mercadopago_public_key : nil,
             feature_access:          public_feature_access,
             updated_at:              s.updated_at
