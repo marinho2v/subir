@@ -18,7 +18,7 @@ module Api
           phone = normalize_phone(params.dig(:review, :phone))
           expected_phone = normalize_phone(order.customer_phone)
           return render_error("Telefone nao confere com o pedido", status: :forbidden) if phone.present? && expected_phone.present? && phone != expected_phone
-          review = order.build_customer_review(company: current_company, rating: params.dig(:review, :rating), comment: params.dig(:review, :comment), status: "approved")
+          review = order.build_customer_review(company: current_company, rating: params.dig(:review, :rating), comment: params.dig(:review, :comment), status: "pending")
           review.save!
           render_ok({ review: serialize_review(review) }, status: :created)
         rescue ActiveRecord::RecordNotFound

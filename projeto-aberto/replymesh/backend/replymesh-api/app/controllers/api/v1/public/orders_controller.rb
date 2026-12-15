@@ -194,6 +194,12 @@ module Api
                 selected_options: item.selected_options,
                 notes: item.notes
               }
+            },
+            reviewed:             order.customer_review.present?,
+            customer_review:      order.customer_review && {
+              rating: order.customer_review.rating,
+              comment: order.customer_review.comment,
+              status: order.customer_review.status
             }
           }
           end

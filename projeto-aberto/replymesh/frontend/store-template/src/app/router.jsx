@@ -24,6 +24,7 @@ const Success = lazy(() => import('../pages/public/Success'))
 const TableQrMenu = lazy(() => import('../pages/public/TableQrMenu'))
 const MyAccount = lazy(() => import('../pages/public/MyAccount'))
 const Promotions = lazy(() => import('../pages/public/Promotions'))
+const Wheel = lazy(() => import('../pages/public/Wheel'))
 const Reviews = lazy(() => import('../pages/public/Reviews'))
 
 // Auth Pages
@@ -206,7 +207,7 @@ const publicChildren = [
   { path: 'minha-conta', element: page(MyAccount) },
   { path: 'promocoes', element: page(Promotions) },
   { path: 'avaliacoes', element: page(Reviews) },
-  { path: 'roleta', element: page(Promotions) },
+  { path: 'roleta', element: page(Wheel) },
   { path: 'success/:orderId', element: page(Success) },
   { path: 'pedido/:orderId', element: page(Success) },
   { path: 'mesa/:qrToken', element: page(TableQrMenu) },

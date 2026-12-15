@@ -30,7 +30,10 @@ class WhatsappMessageRenderer
     end.strip
     return message unless @order.status == "completed" && @order.company.store_setting&.reviews_enabled == true
 
-    "#{message}\n\n⭐ Avalie seu pedido\nSua opinião é muito importante para nós:\n#{review_link}"
+    extras = []
+    extras << "⭐ Avalie seu pedido\nSua opinião é muito importante para nós:\n#{review_link}" if @order.company.store_setting&.reviews_enabled == true
+    extras << "🎁 Você ganhou um giro na Roleta Premiada:\n#{wheel_link}" if wheel_available?
+    extras.empty? ? message : "#{message}\n\n#{extras.join("\n\n")}" 
   end
 
   private
@@ -81,6 +84,21 @@ class WhatsappMessageRenderer
   def review_link
     domain = @order.company.primary_domain.presence || @order.company.subdomain.presence || "#{@order.company.slug}.replymesh.cloud"
     "https://#{domain}/avaliacoes?pedido=#{CGI.escape(@order.public_token.to_s)}"
+  end
+
+  def wheel_available?
+    return false unless @order.customer
+    return false unless WheelService.new(company: @order.company).promotion_active?
+
+    @order.customer.wheel_spins.for_company(@order.company.id).available.exists?
+  rescue StandardError
+    false
+  end
+
+  def wheel_link
+    domain = @order.company.primary_domain.presence || @order.company.subdomain.presence || "#{@order.company.slug}.replymesh.cloud"
+    phone = CGI.escape((@order.customer_whatsapp.presence || @order.customer_phone).to_s)
+    "https://#{domain}/roleta?telefone=#{phone}"
   end
 
   def money(cents)
