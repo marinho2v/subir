@@ -82,7 +82,7 @@ class WhatsappMessageRenderer
   end
 
   def review_link
-    domain = @order.company.primary_domain.presence || @order.company.subdomain.presence || "#{@order.company.slug}.replymesh.cloud"
+    domain = store_public_domain
     "https://#{domain}/avaliacoes?pedido=#{CGI.escape(@order.public_token.to_s)}"
   end
 
@@ -96,9 +96,16 @@ class WhatsappMessageRenderer
   end
 
   def wheel_link
-    domain = @order.company.primary_domain.presence || @order.company.subdomain.presence || "#{@order.company.slug}.replymesh.cloud"
+    domain = store_public_domain
     phone = CGI.escape((@order.customer_whatsapp.presence || @order.customer_phone).to_s)
     "https://#{domain}/roleta?telefone=#{phone}"
+  end
+
+  def store_public_domain
+    custom = @order.company.domains.active.order(is_primary: :desc).find do |domain|
+      domain.domain.to_s !~ /\.replymesh\.cloud\z/
+    end
+    custom&.domain.presence || @order.company.custom_domain.presence || @order.company.primary_domain.presence || @order.company.subdomain.presence || "#{@order.company.slug}.replymesh.cloud"
   end
 
   def money(cents)

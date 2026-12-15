@@ -29,6 +29,22 @@ const scheduleForDay = (businessHours = [], day) => (
 
 const previousDay = (day) => (day === 0 ? 6 : day - 1)
 
+const getSaoPauloClock = (date = new Date()) => {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Sao_Paulo',
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(date).reduce((result, part) => ({ ...result, [part.type]: part.value }), {})
+  const weekdays = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }
+  return {
+    getDay: () => weekdays[parts.weekday],
+    getHours: () => Number(parts.hour) % 24,
+    getMinutes: () => Number(parts.minute),
+  }
+}
+
 const evaluateSchedule = (schedule, date, carryover = false) => {
   if (!schedule) return null
   if (!schedule.is_open) return { isOpen: false, message: schedule.closed_message || 'Fechado hoje' }
@@ -62,11 +78,12 @@ const evaluateSchedule = (schedule, date, carryover = false) => {
 }
 
 export const getEffectiveStoreStatus = (store, businessHours = [], date = new Date()) => {
-  const day = date.getDay()
-  const carryoverStatus = evaluateSchedule(scheduleForDay(businessHours, previousDay(day)), date, true)
+  const clock = getSaoPauloClock(date)
+  const day = clock.getDay()
+  const carryoverStatus = evaluateSchedule(scheduleForDay(businessHours, previousDay(day)), clock, true)
   if (carryoverStatus?.isOpen) return { ...carryoverStatus, source: 'business_hours' }
 
-  const todayStatus = evaluateSchedule(scheduleForDay(businessHours, day), date)
+  const todayStatus = evaluateSchedule(scheduleForDay(businessHours, day), clock)
   if (todayStatus) return { ...todayStatus, source: 'business_hours' }
 
   return {
