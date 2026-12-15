@@ -102,7 +102,7 @@ class WhatsappMessageRenderer
   end
 
   def store_public_domain
-    custom = @order.company.domains.active.order(is_primary: :desc).find do |domain|
+    custom = @order.company.domains.where(status: "active").order(is_primary: :desc).find do |domain|
       domain.domain.to_s !~ /\.replymesh\.cloud\z/
     end
     custom&.domain.presence || @order.company.custom_domain.presence || @order.company.primary_domain.presence || @order.company.subdomain.presence || "#{@order.company.slug}.replymesh.cloud"
